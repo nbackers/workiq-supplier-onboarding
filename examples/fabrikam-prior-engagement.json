@@ -1,0 +1,95 @@
+{
+  "name": "Fabrikam: prior engagement, cited",
+  "description": "Contoso has worked with Fabrikam before. Work IQ finds a project close-out, a meeting and a Teams thread. Everything is cited; one item is old enough to be marked stale; one source is Confidential, so that finding stays in the private briefing.",
+  "input": {
+    "now": "2026-12-16",
+    "caseId": "SOB-2026-0142",
+    "caseUrl": "https://contoso.crm.dynamics.com/main.aspx?etn=sob_suppliercase&id=SOB-2026-0142",
+    "supplier": "Fabrikam",
+    "category": "Facilities services",
+    "riskTier": "low",
+    "spendBand": "medium",
+    "dueDiligenceStatus": "in progress",
+    "requester": "category.manager@contoso.com",
+    "requestedByDisplay": "Category Manager, Facilities Procurement",
+    "relationshipOwners": ["facilities.lead@contoso.com"],
+    "approver": "procurement.approver@contoso.com",
+    "rawFindings": [
+      {
+        "claim": "Fabrikam delivered the 2025 Sydney office fit-out on time and within budget, according to the project close-out report.",
+        "sources": [
+          {
+            "type": "file",
+            "title": "Office fit-out close-out report",
+            "url": "https://contoso.sharepoint.com/sites/Facilities/Shared%20Documents/Fitout-closeout.docx",
+            "date": "2025-11-03",
+            "sensitivityLabel": "General"
+          },
+          {
+            "type": "file",
+            "title": "Office fit-out close-out report",
+            "url": "https://contoso.sharepoint.com/sites/Facilities/Shared%20Documents/Fitout-closeout.docx#section2",
+            "date": "2025-11-03",
+            "sensitivityLabel": "General"
+          }
+        ]
+      },
+      {
+        "claim": "In the October 2026 review meeting, Fabrikam and Contoso agreed to scope a second-site maintenance contract, subject to pricing.",
+        "sources": [
+          {
+            "type": "meeting",
+            "title": "Fabrikam quarterly review",
+            "url": "https://teams.microsoft.com/l/meetingrecap?threadId=19%3Ameeting_demo-fabrikam-q4%40thread.v2",
+            "date": "2026-10-21",
+            "sensitivityLabel": "Confidential"
+          }
+        ]
+      },
+      {
+        "claim": "Fabrikam supplied cleaning services to the Melbourne site under an earlier contract that ended in 2022.",
+        "sources": [
+          {
+            "type": "email",
+            "title": "RE: Melbourne cleaning contract wrap-up",
+            "url": "https://outlook.office.com/mail/id/demo-fabrikam-melbourne-wrapup",
+            "date": "2022-06-30",
+            "sensitivityLabel": "General"
+          }
+        ]
+      }
+    ],
+    "people": [
+      {
+        "role": "Facilities Lead",
+        "team": "Workplace Services",
+        "name": "not rendered",
+        "sources": [
+          {
+            "type": "person",
+            "title": "Facilities Lead, Workplace Services",
+            "url": "https://contoso.sharepoint.com/_layouts/15/me.aspx?p=facilities.lead",
+            "date": "2026-10-21"
+          }
+        ]
+      }
+    ],
+    "openQuestions": ["Pricing for the second-site maintenance contract was not settled in the October meeting."],
+    "notFound": ["No record of a formal supplier performance review for Fabrikam."],
+    "suggestions": ["Ask the Facilities Lead to join the onboarding call, as they ran the last engagement."]
+  },
+  "expected": {
+    "findings": 3,
+    "dropped": 0,
+    "shareable": 2,
+    "staleFindings": 1,
+    "citations": 4,
+    "status": "awaiting-approver",
+    "sodErrors": [],
+    "flags": [],
+    "nothingFound": false,
+    "briefingIncludes": ["on time and within budget", "Facilities Lead, Workplace Services", "older evidence", "Agent suggestions (not evidence)"],
+    "briefingExcludes": ["not rendered"],
+    "cardExcludes": ["fit-out", "second-site", "maintenance contract"]
+  }
+}

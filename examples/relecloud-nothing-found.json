@@ -1,0 +1,32 @@
+{
+  "name": "Relecloud: nothing found",
+  "description": "Contoso has no history with Relecloud in anything the requester can see. The agent must say so plainly rather than fill the gap. Nothing found is not a blocker; the approval still goes to a person, with due diligence not yet requested.",
+  "input": {
+    "now": "2026-12-16",
+    "caseId": "SOB-2026-0190",
+    "caseUrl": "https://contoso.crm.dynamics.com/main.aspx?etn=sob_suppliercase&id=SOB-2026-0190",
+    "supplier": "Relecloud",
+    "category": "Cloud hosting",
+    "riskTier": "not assessed",
+    "spendBand": "medium",
+    "dueDiligenceStatus": "not requested",
+    "requester": "it.category.manager@contoso.com",
+    "requestedByDisplay": "Category Manager, IT Procurement",
+    "relationshipOwners": [],
+    "approver": "procurement.approver@contoso.com",
+    "rawFindings": [],
+    "people": [],
+    "notFound": ["No mail, meetings, chats or files mentioning Relecloud."]
+  },
+  "expected": {
+    "findings": 0,
+    "dropped": 0,
+    "citations": 0,
+    "status": "awaiting-approver",
+    "sodErrors": [],
+    "flags": [],
+    "nothingFound": true,
+    "briefingIncludes": ["I found nothing about Relecloud", "I found no one in Contoso"],
+    "briefingExcludes": ["## Sources"]
+  }
+}

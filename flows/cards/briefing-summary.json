@@ -1,0 +1,97 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Your supplier briefing: ${supplierName}",
+      "weight": "Bolder",
+      "size": "Medium",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "Private to you. Sent in your 1:1 chat with the agent, never to a channel or group chat. Built from content you can already open.",
+      "isSubtle": true,
+      "size": "Small",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "What our records show (cited)",
+      "weight": "Bolder",
+      "wrap": true
+    },
+    {
+      "type": "Container",
+      "$data": "${findings}",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "${claim} ${citations}",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "$when": "${recency == 'stale'}",
+          "text": "Older evidence: latest source ${latestDate}",
+          "isSubtle": true,
+          "size": "Small",
+          "wrap": true
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "$when": "${count(findings) == 0}",
+      "text": "I found nothing about ${supplierName} in the mail, meetings, chats and files you can access.",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "Who knows them",
+      "weight": "Bolder",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "$data": "${people}",
+      "text": "${role}, ${team} ${citations}",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "What I could not find",
+      "weight": "Bolder",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "$data": "${gaps}",
+      "text": "${$data}",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "Agent suggestions (not evidence)",
+      "weight": "Bolder",
+      "$when": "${count(suggestions) > 0}",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "$data": "${suggestions}",
+      "text": "${$data}",
+      "isSubtle": true,
+      "wrap": true
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.OpenUrl",
+      "title": "Open case",
+      "url": "${caseUrl}"
+    }
+  ]
+}

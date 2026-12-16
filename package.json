@@ -1,0 +1,15 @@
+{
+  "name": "workiq-supplier-onboarding",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Supplier onboarding in the flow of work: a Microsoft 365 Copilot declarative agent, a Copilot Studio agent with Work IQ tools, Teams approvals, and a deterministic guard library.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "validate": "node scripts/validate-manifests.mjs"
+  }
+}

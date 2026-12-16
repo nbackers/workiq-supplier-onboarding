@@ -1,0 +1,45 @@
+name: Bug report
+description: A guard, manifest or design does not do what the docs say
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never attach real mail, meeting, chat or file content, real names, email addresses, tenant ids or secrets.**
+        Use Contoso and the fictional supplier names in examples/.
+        If a guard let something through that it should have blocked, say so plainly. That is the most important kind of report.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you expect, and what occurred instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - "Citations and recency (normaliseFindings)"
+        - "Sharing by sensitivity label (isShareable, splitForAudience)"
+        - "Personal data redaction (redactPersonalData)"
+        - "Judgements about people (detectPersonJudgement)"
+        - "Separation of duties (checkSeparationOfDuties)"
+        - "Approval card (buildApprovalCard)"
+        - "Briefing (composeBriefing)"
+        - "Injection fencing (fenceUntrusted)"
+        - "Declarative agent manifests or instructions"
+        - "Copilot Studio, flow or Dataverse design"
+        - "Validator or CI"
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Synthetic input that reproduces it
+      render: json
+  - type: input
+    id: node
+    attributes:
+      label: Node version
+      placeholder: "20.x"

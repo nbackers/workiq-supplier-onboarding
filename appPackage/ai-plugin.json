@@ -1,0 +1,64 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.2/schema.json",
+  "schema_version": "v2.2",
+  "name_for_human": "Supplier case API",
+  "namespace": "suppliercase",
+  "description_for_human": "Look up Contoso supplier onboarding cases and request due diligence.",
+  "description_for_model": "Reads Contoso supplier onboarding cases and requests due diligence for a case. Use getSupplierCase for one case, listOpenCases for the signed-in user's open cases, and requestDueDiligence only when the user explicitly asks. Never send relationship evidence, email or meeting content to this API; send only the case id and the user's stated reason.",
+  "functions": [
+    {
+      "name": "getSupplierCase",
+      "description": "Get one supplier onboarding case by its case id, including status, risk tier and due diligence status.",
+      "capabilities": {
+        "response_semantics": {
+          "data_path": "$",
+          "properties": {
+            "title": "$.supplierName",
+            "subtitle": "$.status",
+            "url": "$.caseUrl"
+          }
+        }
+      }
+    },
+    {
+      "name": "listOpenCases",
+      "description": "List open supplier onboarding cases the signed-in user requested or is assigned to, optionally filtered by supplier name.",
+      "capabilities": {
+        "response_semantics": {
+          "data_path": "$.cases",
+          "properties": {
+            "title": "$.supplierName",
+            "subtitle": "$.status",
+            "url": "$.caseUrl"
+          }
+        }
+      }
+    },
+    {
+      "name": "requestDueDiligence",
+      "description": "Request systematic due diligence (company register, sanctions screening, supplier history) for a case. This creates work for other people, so it always asks the user to confirm first.",
+      "capabilities": {
+        "confirmation": {
+          "type": "AdaptiveCard",
+          "title": "Request due diligence?",
+          "body": "This will request due diligence for case **{{function.parameters.caseId}}**. The request is recorded on the case and sent to the due diligence service. No email, meeting or chat content is sent."
+        }
+      }
+    }
+  ],
+  "runtimes": [
+    {
+      "type": "OpenApi",
+      "auth": {
+        "type": "OAuthPluginVault",
+        "reference_id": "${{OAUTH_REFERENCE_ID}}"
+      },
+      "spec": {
+        "url": "openapi.yaml"
+      },
+      "run_for_functions": ["getSupplierCase", "listOpenCases", "requestDueDiligence"]
+    }
+  ],
+  "legal_info_url": "https://github.com/nbackers/workiq-supplier-onboarding/blob/main/LICENSE",
+  "privacy_policy_url": "https://github.com/nbackers/workiq-supplier-onboarding/blob/main/SECURITY.md"
+}

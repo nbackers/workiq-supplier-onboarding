@@ -1,0 +1,62 @@
+{
+  "name": "Northwind Traders: uncited rumour",
+  "description": "Some of what comes back is hearsay. A claim with no source, and a claim whose only source is a plain http link outside Microsoft 365, are both dropped and reported as gaps. The one cited claim survives.",
+  "input": {
+    "now": "2026-12-16",
+    "caseId": "SOB-2026-0151",
+    "caseUrl": "https://contoso.crm.dynamics.com/main.aspx?etn=sob_suppliercase&id=SOB-2026-0151",
+    "supplier": "Northwind Traders",
+    "category": "Catering supplies",
+    "riskTier": "medium",
+    "spendBand": "low",
+    "dueDiligenceStatus": "requested",
+    "requester": "category.manager@contoso.com",
+    "requestedByDisplay": "Category Manager, Indirect Procurement",
+    "relationshipOwners": [],
+    "approver": "procurement.approver@contoso.com",
+    "rawFindings": [
+      {
+        "claim": "Northwind Traders quoted for the 2026 canteen tender but was not shortlisted.",
+        "sources": [
+          {
+            "type": "file",
+            "title": "Canteen tender evaluation summary",
+            "url": "https://contoso.sharepoint.com/sites/Procurement/Shared%20Documents/Canteen-tender-summary.xlsx",
+            "date": "2026-04-12",
+            "sensitivityLabel": "Internal"
+          }
+        ]
+      },
+      {
+        "claim": "Someone said Northwind Traders lost a big contract last year.",
+        "sources": []
+      },
+      {
+        "claim": "Northwind Traders had a data breach.",
+        "sources": [
+          {
+            "type": "file",
+            "title": "Forum post",
+            "url": "http://forum.example/northwind-thread",
+            "date": "2026-02-01"
+          }
+        ]
+      }
+    ],
+    "people": [],
+    "openQuestions": [],
+    "notFound": ["No previous contract with Northwind Traders."]
+  },
+  "expected": {
+    "findings": 1,
+    "dropped": 2,
+    "shareable": 0,
+    "status": "awaiting-approver",
+    "sodErrors": [],
+    "flags": [],
+    "nothingFound": false,
+    "briefingIncludes": ["not shortlisted", "2 statement(s) had no source"],
+    "briefingExcludes": ["lost a big contract", "data breach", "forum.example"],
+    "rejectedSourceReasons": ["not-https"]
+  }
+}

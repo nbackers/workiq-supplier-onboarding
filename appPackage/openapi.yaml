@@ -1,0 +1,148 @@
+openapi: 3.0.3
+info:
+  title: Contoso Supplier case API (sample)
+  version: 0.1.0
+  description: >-
+    Minimal case API for the Supplier Relationship Advisor. Three operations only. It stores case
+    metadata and decisions, never relationship evidence. Called on behalf of the signed-in user
+    (Microsoft Entra SSO); the API authorises every call against that user. Sample only.
+servers:
+  - url: ${{OPENAPI_SERVER_URL}}
+security:
+  - entraOAuth:
+      - ${{CASE_API_SCOPE}}
+paths:
+  /cases:
+    get:
+      operationId: listOpenCases
+      summary: List open supplier onboarding cases for the signed-in user
+      description: Returns open cases the user requested or is assigned to approve.
+      parameters:
+        - name: supplierName
+          in: query
+          required: false
+          description: Optional supplier name filter (exact or starts-with).
+          schema:
+            type: string
+            maxLength: 120
+      responses:
+        '200':
+          description: Open cases
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  cases:
+                    type: array
+                    maxItems: 50
+                    items:
+                      $ref: '#/components/schemas/SupplierCase'
+        '401':
+          description: Not signed in
+  /cases/{caseId}:
+    get:
+      operationId: getSupplierCase
+      summary: Get one supplier onboarding case
+      parameters:
+        - $ref: '#/components/parameters/caseId'
+      responses:
+        '200':
+          description: The case
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupplierCase'
+        '403':
+          description: The signed-in user may not see this case
+        '404':
+          description: No such case
+  /cases/{caseId}/due-diligence:
+    post:
+      operationId: requestDueDiligence
+      summary: Request due diligence for a case
+      description: >-
+        Side effect: records a due diligence request on the case and hands it to the due diligence
+        service. The plugin shows a confirmation card before calling this.
+      x-openai-isConsequential: true
+      parameters:
+        - $ref: '#/components/parameters/caseId'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  maxLength: 500
+                  description: The user's stated reason. Never email, meeting or chat content.
+      responses:
+        '202':
+          description: Request accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  caseId:
+                    type: string
+                  dueDiligenceStatus:
+                    type: string
+                    enum: [requested, in progress, complete, referred to a person]
+        '403':
+          description: The signed-in user may not request due diligence for this case
+        '409':
+          description: Due diligence already requested
+components:
+  parameters:
+    caseId:
+      name: caseId
+      in: path
+      required: true
+      description: Case identifier, for example SOB-2026-0142.
+      schema:
+        type: string
+        pattern: '^SOB-\d{4}-\d{4}$'
+  schemas:
+    SupplierCase:
+      type: object
+      properties:
+        caseId:
+          type: string
+        supplierName:
+          type: string
+        category:
+          type: string
+        riskTier:
+          type: string
+          enum: [low, medium, high, not assessed]
+        spendBand:
+          type: string
+          enum: [low, medium, high, strategic]
+        status:
+          type: string
+          enum: [draft, awaiting approval, approved, rejected, withdrawn]
+        dueDiligenceStatus:
+          type: string
+          enum: [not requested, requested, in progress, complete, referred to a person]
+        requestedBy:
+          type: string
+          description: Role and team of the requester, not contact details.
+        caseUrl:
+          type: string
+          format: uri
+        updatedOn:
+          type: string
+          format: date-time
+  securitySchemes:
+    entraOAuth:
+      type: oauth2
+      description: Microsoft Entra ID. Delegated (on-behalf-of the signed-in user) only.
+      flows:
+        authorizationCode:
+          authorizationUrl: https://login.microsoftonline.com/${{AAD_APP_TENANT_ID}}/oauth2/v2.0/authorize
+          tokenUrl: https://login.microsoftonline.com/${{AAD_APP_TENANT_ID}}/oauth2/v2.0/token
+          scopes:
+            ${{CASE_API_SCOPE}}: Read cases and request due diligence as the signed-in user

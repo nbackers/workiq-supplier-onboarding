@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.5/schema.json",
+  "version": "v1.5",
+  "name": "Supplier Relationship Advisor",
+  "description": "Tells procurement what Contoso already knows about a supplier from the mail, meetings, Teams chats, files and people the asker can already access. Every statement is cited. It does not judge individuals, does not share anything beyond the asker, and does not approve suppliers.",
+  "instructions": "$[file('instructions.md')]",
+  "capabilities": [
+    { "name": "OneDriveAndSharePoint" },
+    { "name": "Email" },
+    { "name": "TeamsMessages" },
+    { "name": "People" },
+    { "name": "Meetings" }
+  ],
+  "conversation_starters": [
+    {
+      "title": "Worked with them before?",
+      "text": "Have we worked with Fabrikam before, and how did it go?"
+    },
+    {
+      "title": "Who knows them",
+      "text": "Who in Contoso has worked with Fabrikam, and in what role?"
+    },
+    {
+      "title": "What was agreed",
+      "text": "What was agreed in our last meetings with Fabrikam?"
+    },
+    {
+      "title": "Brief me",
+      "text": "Brief me before the Fabrikam onboarding call."
+    },
+    {
+      "title": "Open cases",
+      "text": "Show my open supplier onboarding cases."
+    }
+  ],
+  "actions": [
+    {
+      "id": "supplierCaseApi",
+      "file": "ai-plugin.json"
+    }
+  ],
+  "behavior_overrides": {
+    "special_instructions": {
+      "discourage_model_knowledge": true
+    }
+  },
+  "disclaimer": {
+    "text": "Answers come from Microsoft 365 content you can already open and may be incomplete or wrong. Check the cited sources. This agent does not approve suppliers; people do."
+  }
+}

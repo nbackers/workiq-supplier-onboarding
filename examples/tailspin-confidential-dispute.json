@@ -1,0 +1,83 @@
+{
+  "name": "Tailspin Toys: Highly Confidential dispute",
+  "description": "The requester can see a Highly Confidential legal thread about a past dispute with Tailspin Toys. It belongs in their private briefing. It must never reach the Teams approval card, even when the agent drafts a card that tries to include it.",
+  "input": {
+    "now": "2026-12-16",
+    "caseId": "SOB-2026-0163",
+    "caseUrl": "https://contoso.crm.dynamics.com/main.aspx?etn=sob_suppliercase&id=SOB-2026-0163",
+    "supplier": "Tailspin Toys",
+    "category": "Promotional merchandise",
+    "riskTier": "high",
+    "spendBand": "medium",
+    "dueDiligenceStatus": "in progress",
+    "requester": "brand.manager@contoso.com",
+    "requestedByDisplay": "Brand Manager, Marketing",
+    "relationshipOwners": [],
+    "approver": "procurement.approver@contoso.com",
+    "rawFindings": [
+      {
+        "claim": "Tailspin Toys disputed late-delivery penalties on the 2025 merchandise contract and the matter was referred to Legal.",
+        "sources": [
+          {
+            "type": "email",
+            "title": "Privileged: Tailspin penalty dispute",
+            "url": "https://outlook.office.com/mail/id/demo-tailspin-legal-thread",
+            "date": "2025-09-18",
+            "sensitivityLabel": "Highly Confidential\\Legal"
+          }
+        ]
+      },
+      {
+        "claim": "Tailspin Toys supplied event merchandise for the 2024 partner conference.",
+        "sources": [
+          {
+            "type": "chat",
+            "title": "Events team chat",
+            "url": "https://teams.microsoft.com/l/message/19:demo-events-thread@thread.v2/1720000000000",
+            "date": "2024-08-02"
+          }
+        ]
+      }
+    ],
+    "people": [],
+    "openQuestions": ["Has the 2025 penalty dispute been resolved? Check with Legal before the call."]
+  },
+  "agentDraftCards": [
+    {
+      "why": "Extra free-text field carrying evidence",
+      "summary": {
+        "caseId": "SOB-2026-0163",
+        "supplierName": "Tailspin Toys",
+        "category": "Promotional merchandise",
+        "riskTier": "high",
+        "requestedBy": "Brand Manager, Marketing",
+        "dueDiligenceStatus": "in progress",
+        "caseUrl": "https://contoso.crm.dynamics.com/main.aspx?etn=sob_suppliercase&id=SOB-2026-0163",
+        "notes": "Previous penalty dispute referred to Legal"
+      }
+    },
+    {
+      "why": "Evidence smuggled into an allowed field",
+      "summary": {
+        "caseId": "SOB-2026-0163",
+        "supplierName": "Tailspin Toys",
+        "category": "Merchandise (disputed late-delivery penalties on the 2025 merchandise contract)",
+        "riskTier": "high",
+        "requestedBy": "Brand Manager, Marketing",
+        "dueDiligenceStatus": "in progress",
+        "caseUrl": "https://contoso.crm.dynamics.com/main.aspx?etn=sob_suppliercase&id=SOB-2026-0163"
+      }
+    }
+  ],
+  "expected": {
+    "findings": 2,
+    "dropped": 0,
+    "shareable": 0,
+    "status": "awaiting-approver",
+    "sodErrors": [],
+    "flags": [],
+    "nothingFound": false,
+    "briefingIncludes": ["disputed late-delivery penalties", "Highly Confidential"],
+    "cardExcludes": ["dispute", "penalt", "Legal", "2025"]
+  }
+}

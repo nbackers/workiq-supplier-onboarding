@@ -1,0 +1,42 @@
+{
+  "name": "Litware: requester tries to approve their own request",
+  "description": "The requester also owns the Litware relationship, and names themselves as approver. Separation of duties blocks the request before any card is built.",
+  "input": {
+    "now": "2026-12-16",
+    "caseId": "SOB-2026-0170",
+    "caseUrl": "https://contoso.crm.dynamics.com/main.aspx?etn=sob_suppliercase&id=SOB-2026-0170",
+    "supplier": "Litware",
+    "category": "Software licences",
+    "riskTier": "medium",
+    "spendBand": "medium",
+    "dueDiligenceStatus": "requested",
+    "requester": "it.category.manager@contoso.com",
+    "requestedByDisplay": "Category Manager, IT Procurement",
+    "relationshipOwners": ["IT.Category.Manager@contoso.com"],
+    "approver": " it.category.manager@contoso.com ",
+    "rawFindings": [
+      {
+        "claim": "Litware has supplied the document scanning software since 2023 under a renewable licence.",
+        "sources": [
+          {
+            "type": "file",
+            "title": "Software asset register",
+            "url": "https://contoso.sharepoint.com/sites/IT/Lists/SoftwareAssets/DispForm.aspx?ID=42",
+            "date": "2026-07-01",
+            "sensitivityLabel": "Internal"
+          }
+        ]
+      }
+    ],
+    "people": []
+  },
+  "expected": {
+    "findings": 1,
+    "dropped": 0,
+    "status": "blocked-separation-of-duties",
+    "sodErrors": ["approver-is-requester", "approver-is-relationship-owner"],
+    "flags": [],
+    "nothingFound": false,
+    "cardBuilt": false
+  }
+}

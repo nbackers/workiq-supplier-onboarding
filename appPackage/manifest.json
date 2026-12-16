@@ -1,0 +1,34 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.19/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.19",
+  "version": "0.1.0",
+  "id": "${{TEAMS_APP_ID}}",
+  "developer": {
+    "name": "Contoso (fictional sample)",
+    "websiteUrl": "https://github.com/nbackers/workiq-supplier-onboarding",
+    "privacyUrl": "https://github.com/nbackers/workiq-supplier-onboarding/blob/main/SECURITY.md",
+    "termsOfUseUrl": "https://github.com/nbackers/workiq-supplier-onboarding/blob/main/LICENSE"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Supplier Relationship Advisor",
+    "full": "Supplier Relationship Advisor (sample)"
+  },
+  "description": {
+    "short": "What Contoso already knows about a supplier, cited from your own mail, meetings, chats and files.",
+    "full": "A Microsoft 365 Copilot agent for procurement. Ask whether Contoso has worked with a supplier before, who knows them, what was agreed in recent meetings, or for a briefing before an onboarding call. Answers are grounded in content you can already open, every statement is cited, and nothing is shared beyond you. It can look up and create supplier cases through the Supplier case API. Sample code, not production ready."
+  },
+  "accentColor": "#0F6CBD",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "supplierRelationshipAdvisor",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  },
+  "validDomains": []
+}

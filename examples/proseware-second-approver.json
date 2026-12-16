@@ -1,0 +1,43 @@
+{
+  "name": "Proseware: strategic spend needs a second approver",
+  "description": "A strategic-band supplier with one independent approver. Separation of duties requires a second approver before any card is sent.",
+  "input": {
+    "now": "2026-12-16",
+    "caseId": "SOB-2026-0195",
+    "caseUrl": "https://contoso.crm.dynamics.com/main.aspx?etn=sob_suppliercase&id=SOB-2026-0195",
+    "supplier": "Proseware",
+    "category": "Enterprise software",
+    "riskTier": "medium",
+    "spendBand": "strategic",
+    "dueDiligenceStatus": "in progress",
+    "requester": "it.category.manager@contoso.com",
+    "requestedByDisplay": "Category Manager, IT Procurement",
+    "relationshipOwners": [],
+    "approver": "procurement.approver@contoso.com",
+    "rawFindings": [
+      {
+        "claim": "Proseware presented a platform proposal to the IT leadership team in November 2026.",
+        "sources": [
+          {
+            "type": "meeting",
+            "title": "Proseware platform proposal",
+            "url": "https://teams.microsoft.com/l/meetingrecap?threadId=19%3Ameeting_demo-proseware%40thread.v2",
+            "date": "2026-11-14",
+            "sensitivityLabel": "Confidential"
+          }
+        ]
+      }
+    ],
+    "people": []
+  },
+  "expected": {
+    "findings": 1,
+    "dropped": 0,
+    "shareable": 0,
+    "status": "blocked-separation-of-duties",
+    "sodErrors": ["second-approver-required"],
+    "flags": [],
+    "nothingFound": false,
+    "cardBuilt": false
+  }
+}

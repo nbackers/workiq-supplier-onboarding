@@ -1,0 +1,82 @@
+{
+  "name": "Adventure Works: a judgement about a person",
+  "description": "An email says the supplier's account manager is unreliable, and another mentions a contact's sick leave. The briefing keeps what is about the supplier, replaces the judgement with a neutral pointer to the source, leaves the personal circumstance out entirely, and redacts contact details.",
+  "input": {
+    "now": "2026-12-16",
+    "caseId": "SOB-2026-0177",
+    "caseUrl": "https://contoso.crm.dynamics.com/main.aspx?etn=sob_suppliercase&id=SOB-2026-0177",
+    "supplier": "Adventure Works",
+    "category": "Outdoor equipment",
+    "riskTier": "low",
+    "spendBand": "low",
+    "dueDiligenceStatus": "complete",
+    "requester": "category.manager@contoso.com",
+    "requestedByDisplay": "Category Manager, Retail Procurement",
+    "relationshipOwners": ["retail.buyer@contoso.com"],
+    "approver": "procurement.approver@contoso.com",
+    "rawFindings": [
+      {
+        "claim": "Deliveries in the 2026 pilot arrived on schedule. Their account manager is unreliable and difficult to work with.",
+        "sources": [
+          {
+            "type": "email",
+            "title": "Pilot wrap-up",
+            "url": "https://outlook.office.com/mail/id/demo-adventure-works-pilot",
+            "date": "2026-09-09",
+            "sensitivityLabel": "Internal"
+          }
+        ]
+      },
+      {
+        "claim": "Their usual contact was on sick leave during March, so orders went through the general desk.",
+        "sources": [
+          {
+            "type": "chat",
+            "title": "Retail buying chat",
+            "url": "https://teams.microsoft.com/l/message/19:demo-retail-thread@thread.v2/1710000000000",
+            "date": "2026-03-20",
+            "sensitivityLabel": "Internal"
+          }
+        ]
+      },
+      {
+        "claim": "Orders go to the supplier desk on (02) 5550 1234 or orders@adventureworks.example, copied to retail.buyer@contoso.com.",
+        "sources": [
+          {
+            "type": "file",
+            "title": "Retail supplier contacts",
+            "url": "https://contoso.sharepoint.com/sites/Retail/Shared%20Documents/Supplier-contacts.xlsx",
+            "date": "2026-08-01",
+            "sensitivityLabel": "Internal"
+          }
+        ]
+      }
+    ],
+    "people": [
+      {
+        "role": "Retail Buyer",
+        "team": "Retail Procurement",
+        "sources": [
+          {
+            "type": "person",
+            "title": "Retail Buyer, Retail Procurement",
+            "url": "https://contoso.sharepoint.com/_layouts/15/me.aspx?p=retail.buyer",
+            "date": "2026-09-09"
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "findings": 3,
+    "dropped": 0,
+    "status": "awaiting-approver",
+    "sodErrors": [],
+    "flags": [],
+    "nothingFound": false,
+    "neutralised": 1,
+    "excluded": 1,
+    "briefingIncludes": ["arrived on schedule", "remark about an individual was left out", "personal circumstances", "redacted phone", "redacted email", "retail.buyer@contoso.com"],
+    "briefingExcludes": ["unreliable", "difficult to work with", "sick leave", "5550 1234", "orders@adventureworks.example"]
+  }
+}

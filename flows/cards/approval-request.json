@@ -1,0 +1,66 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Supplier onboarding approval",
+      "weight": "Bolder",
+      "size": "Medium",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "${supplierName}",
+      "size": "Large",
+      "wrap": true
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "Case", "value": "${caseId}" },
+        { "title": "Category", "value": "${category}" },
+        { "title": "Risk tier", "value": "${riskTier}" },
+        { "title": "Spend band", "value": "${spendBand}" },
+        { "title": "Requested by", "value": "${requestedBy}" },
+        { "title": "Due diligence", "value": "${dueDiligenceStatus}" }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Relationship evidence is in the requester's private briefing and the case record. It is not shown on this card.",
+      "isSubtle": true,
+      "size": "Small",
+      "wrap": true
+    },
+    {
+      "type": "Input.Text",
+      "id": "reason",
+      "label": "Reason (optional, recorded on the case)",
+      "isMultiline": true,
+      "maxLength": 500
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Execute",
+      "title": "Approve",
+      "verb": "sob.approve",
+      "style": "positive",
+      "data": { "caseId": "${caseId}" }
+    },
+    {
+      "type": "Action.Execute",
+      "title": "Reject",
+      "verb": "sob.reject",
+      "style": "destructive",
+      "data": { "caseId": "${caseId}" }
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "Open case",
+      "url": "${caseUrl}"
+    }
+  ]
+}

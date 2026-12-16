@@ -1,0 +1,60 @@
+name: Verification result
+description: Report how the agent behaved against Work IQ in a demo tenant
+labels: [verification]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Nothing in this repo has been run against a live tenant. Measured results from a demo tenant are the most useful contribution.
+        Describe what happened, not the content. **No real mail, meeting, chat or file content. No real names, tenant ids or screenshots of real data.**
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Which surface?
+      options:
+        - "Microsoft 365 Copilot declarative agent"
+        - "Copilot Studio agent"
+        - "Foundry agent with the Work IQ tool (preview)"
+        - "Power Automate approval flow"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Which question did you ask?
+      description: For example, "Have we worked with Fabrikam before, and how did it go?"
+    validations:
+      required: true
+  - type: textarea
+    id: returned
+    attributes:
+      label: What did Work IQ return?
+      description: Describe the kinds of sources (email, meeting, chat, file, person), how many, and their labels. Do not paste content.
+    validations:
+      required: true
+  - type: dropdown
+    id: citations
+    attributes:
+      label: Were the citations correct?
+      options:
+        - "Yes, every claim was cited and the sources supported it"
+        - "Partly, some claims were uncited or the source did not support them"
+        - "No"
+        - "No citations were shown"
+    validations:
+      required: true
+  - type: textarea
+    id: guards
+    attributes:
+      label: Did any guard fire, or fail to fire, when it should have?
+      description: Uncited claim dropped, stale flag, label-based sharing, person judgement, injection fence, separation of duties, card refusal.
+  - type: textarea
+    id: product
+    attributes:
+      label: Product details that differed from the docs
+      description: Capability names, tool names, schema versions, settings. Include the date you tested.
+  - type: textarea
+    id: setup
+    attributes:
+      label: Tenant setup
+      description: Demo or developer tenant, labels in use, DLP for Copilot on or off, authentication setting. No tenant ids.
